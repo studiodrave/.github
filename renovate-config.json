@@ -1,0 +1,60 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for StudioDrave repos. Use: {\"extends\": [\"github>studiodrave/.github:renovate-config\"]}",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(build)",
+    ":semanticCommitScope(deps)",
+    ":timezone(America/Toronto)"
+  ],
+  "labels": ["dependencies"],
+  "schedule": ["on sunday"],
+  "prConcurrentLimit": 10,
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "schedule": ["at any time"]
+  },
+  "packageRules": [
+    {
+      "description": "Patches, pins and digests merge themselves once CI passes",
+      "matchUpdateTypes": ["patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Pre-1.0 releases may break on a minor bump: never automerge them",
+      "matchCurrentVersion": "/^v?0\\./",
+      "automerge": false
+    },
+    {
+      "description": "Majors get their own label so they stand out",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
+    },
+    {
+      "description": "One PR for all GitHub Actions updates",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Kotlin toolchain together (carried over from Dependabot)",
+      "matchManagers": ["gradle"],
+      "matchPackageNames": ["org.jetbrains.kotlin*"],
+      "groupName": "kotlin"
+    },
+    {
+      "description": "Spring together (carried over from Dependabot)",
+      "matchManagers": ["gradle"],
+      "matchPackageNames": ["org.springframework*", "io.spring*"],
+      "groupName": "spring"
+    },
+    {
+      "description": "Test libraries together (carried over from Dependabot)",
+      "matchManagers": ["gradle"],
+      "matchPackageNames": ["io.mockk*", "io.kotest*"],
+      "groupName": "test libraries"
+    }
+  ]
+}
