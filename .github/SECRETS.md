@@ -11,11 +11,24 @@ Settings → Secrets and variables → Actions → New organization secret.
 | MAVEN_CENTRAL_PASSWORD | Publish Android artifacts | drave-ui |
 | SIGNING_KEY | GPG artifact signing | drave-ui |
 | SIGNING_PASSWORD | GPG passphrase | drave-ui |
+| BOT_APP_ID, BOT_PRIVATE_KEY | studiodrave-release GitHub App, so release PRs and tags trigger other workflows | every repo using release-please |
 | GHCR_LEGACY_TOKEN | Keep pushing images to their old `ghcr.io/wolf-infra/*` paths (passed as `registry_token` to docker-publish.yml) | repos moved from wolf-infra, until their next major |
 
 ## DOCS_PUSH_TOKEN scopes
 - `actions:write` on StudioDrave/docs (to trigger workflow_dispatch)
 - `contents:read` on all source repos (to fetch docs)
+
+## Syncing from 1Password
+Secrets listed in [secrets.txt](secrets.txt) live in the 1Password vault `StudioDrave`, one item per
+secret, named like the secret, with the value in its `credential` field. To set or refresh them,
+or after adding a repo to a line:
+
+```sh
+gh auth refresh -h github.com -s admin:org   # once
+.github/sync-secrets.sh
+```
+
+Empty items are skipped. To add a secret: create its item, add a line to `secrets.txt`, run the script.
 
 ## GHCR_LEGACY_TOKEN scopes
 - Classic PAT (GHCR does not accept fine-grained tokens) with `write:packages`
