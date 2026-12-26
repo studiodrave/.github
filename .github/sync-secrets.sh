@@ -11,6 +11,10 @@ while read -r -u 3 name repos; do
     echo "skipped $name: empty in 1Password" >&2
     continue
   fi
-  gh secret set "$name" --org studiodrave --visibility selected --repos "$repos" --body "$value"
+  if [[ "$repos" == "*" ]]; then
+    gh secret set "$name" --org studiodrave --visibility all --body "$value"
+  else
+    gh secret set "$name" --org studiodrave --visibility selected --repos "$repos" --body "$value"
+  fi
   echo "set $name for $repos"
 done 3< secrets.txt

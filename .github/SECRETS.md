@@ -13,7 +13,7 @@ Settings → Secrets and variables → Actions → New organization secret.
 | SIGNING_PASSWORD | GPG passphrase | drave-ui |
 | CF_TEST_TOKEN, CF_TEST_ZONE | Cloudflare contract tests | meshpost |
 | NETBIRD_TEST_TOKEN, NETBIRD_TEST_ZONE | NetBird contract tests | meshpost |
-| BOT_APP_ID, BOT_PRIVATE_KEY | Release bot GitHub App (release-please) | meshpost, homelab-k3s-template |
+| BOT_APP_ID, BOT_PRIVATE_KEY | studiodrave-release GitHub App, so release PRs and tags trigger other workflows | every repo using release-please |
 | GHCR_LEGACY_TOKEN | Keep pushing images to their old `ghcr.io/wolf-infra/*` paths (passed as `registry_token` to docker-publish.yml) | repos moved from wolf-infra, until their next major |
 
 ## DOCS_PUSH_TOKEN scopes
