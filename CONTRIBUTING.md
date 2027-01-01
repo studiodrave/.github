@@ -43,6 +43,16 @@ BREAKING CHANGE: DraveTheme now requires a seedColor parameter
 Commit messages are validated automatically on every PR via our
 [conventional commits workflow](.github/workflows/conventional-commits.yml).
 
+## AI assistance
+
+AI tools are fine to use, but you are responsible for what you submit: review it, test it, and be able to explain it. When AI meaningfully helped write a change, say so with a trailer at the end of the commit message:
+
+```
+Assisted-by: Claude
+```
+
+Maintainers follow the same rule.
+
 ## Pull requests
 
 - One logical change per PR
